@@ -1,0 +1,64 @@
+
+/* This is the lecture 5 style  */
+
+/* h1{
+    color: aquamarine;
+    background-color: yellow;
+    
+}
+h4{
+    color:green;
+    background-color: red;
+
+}
+body{
+    background-color: Pink;
+}
+button{
+    background-color: Blue ;
+    color:white;
+} */
+
+/* PRACTICE QUESTION CODE STYLE  */
+/* // Create the divs with  common class name "box" . Access them & Add some unique text to each of them . */
+
+/* .box{
+    height: 300px;
+    width: 100px;
+    border :1px solid black;
+    margin: 2px;
+    padding: 2px;
+    text-align: center;
+    background-color: aquamarine;
+
+} */
+
+/* .content{
+    color:red;
+
+}
+.newclass{
+    background-color: green;
+
+} */
+
+/*  here is the  Events style css code */
+/* div{
+    height: 100px;
+    width: 100px;
+    background-color: dodgerblue;
+    color:white;
+    border: 1px solid black ;
+} */
+
+
+.dark{
+    background-color: Black;
+    color: White;
+
+}
+.light{
+    background-color: white;
+    color: black;
+    
+}

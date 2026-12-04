@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Calculator</title>
+  <style>
+    body {
+      background: #2e2e2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .calculator {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      width: 320px;
+    }
+
+    .calculator input[type="text"] {
+      width: 100%;
+      height: 60px;
+      background: #000;
+      color: #00ffcc;
+      font-size: 24px;
+      text-align: right;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .buttons input[type="button"] {
+      height: 60px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      transition: background 0.2s;
+    }
+
+    .buttons input[type="button"]:hover {
+      background: #00ffcc;
+      color: black;
+      font-weight: bold;
+    }
+
+    .buttons input[value="="] {
+      background: #00cc66;
+      color: white;
+      font-weight: bold;
+    }
+
+    .buttons input[value="C"] {
+      background: #ff4d4d;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="a" readonly />
+
+    <div class="buttons">
+      <input type="button" value="C" onclick="clearInput()" />
+      <input type="button" value="/" onclick="pick('/')" />
+      <input type="button" value="*" onclick="pick('*')" />
+      <input type="button" value="-" onclick="pick('-')" />
+
+      <input type="button" value="7" onclick="pick(7)" />
+      <input type="button" value="8" onclick="pick(8)" />
+      <input type="button" value="9" onclick="pick(9)" />
+      <input type="button" value="+" onclick="pick('+')" />
+
+      <input type="button" value="4" onclick="pick(4)" />
+      <input type="button" value="5" onclick="pick(5)" />
+      <input type="button" value="6" onclick="pick(6)" />
+      <input type="button" value="(" onclick="pick('(')" />
+
+      <input type="button" value="1" onclick="pick(1)" />
+      <input type="button" value="2" onclick="pick(2)" />
+      <input type="button" value="3" onclick="pick(3)" />
+      <input type="button" value=")" onclick="pick(')')" />
+
+      <input type="button" value="0" onclick="pick(0)" />
+      <input type="button" value="." onclick="pick('.')" />
+      <input type="button" value="=" onclick="solve()" style="grid-column: span 2;" />
+    </div>
+  </div>
+
+  <script>
+    function pick(val) {
+      document.getElementById("a").value += val;
+    }
+
+    function solve() {
+      try {
+        let result = eval(document.getElementById("a").value);
+        document.getElementById("a").value = result;
+      } catch {
+        document.getElementById("a").value = "Error";
+      }
+    }
+
+    function clearInput() {
+      document.getElementById("a").value = "";
+    }
+  </script>
+</body>
+</html>
